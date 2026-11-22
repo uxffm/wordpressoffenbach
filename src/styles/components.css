@@ -363,3 +363,16 @@
 .blog__inhalt th { background: var(--tinte); color: var(--weiss); border-bottom: 0; }
 .blog__inhalt li { margin-bottom: 0.45rem; }
 @media (max-width: 40rem) { .blog__inhalt table { display: block; overflow-x: auto; } }
+
+/* Unterseite Webdesign Offenbach */
+.hero--einfach .hero__raster { grid-template-columns: minmax(0, 1fr); }
+.hero--einfach .hero__titel { max-width: 20ch; }
+.hero--einfach .hero__text { max-width: 44rem; }
+.hero__text p + p, .warum__text p + p, .fach__text + .fach__text, .ort__absatz + .ort__absatz { margin-top: 1rem; }
+.fach__text a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.ort__absatz { max-width: 44rem; color: var(--tinte-weich); }
+.ort__absaetze { margin-top: 2rem; }
+.merkmale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 2rem; border-top: 2px solid rgba(236, 238, 241, 0.35); }
+.merkmale dt { font-family: var(--font-display); font-weight: 800; font-stretch: 104%; font-size: 1.2rem; line-height: 1.15; color: var(--marker); margin-bottom: 0.5rem; }
+.merkmale dd { font-size: 0.975rem; color: #cfd5e0; }
+@media (max-width: 960px) { .merkmale { grid-template-columns: minmax(0, 1fr); } }

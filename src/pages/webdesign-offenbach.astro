@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Kopf from '../components/Kopf.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Fuss from '../components/Fuss.astro';
+import { contact } from '../data/content';
+import { wdMeta, wdHero, wdIntro, wdServices, wdQualities, wdLocal, wdProcess, wdFaq, wdContact } from '../data/webdesign';
+
+const site = 'https://wordpress-offenbach.de';
+const url = `${site}/webdesign-offenbach/`;
+const last = wdLocal.districts.length - 1;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Webdesign Offenbach',
+    serviceType: 'Webdesign',
+    url,
+    description: wdMeta.description,
+    areaServed: ['Offenbach am Main', 'Frankfurt am Main', 'Mühlheim am Main', 'Neu-Isenburg', 'Heusenstamm', 'Dietzenbach', 'Obertshausen'],
+    provider: {
+      '@type': 'LocalBusiness',
+      name: 'WordPress Offenbach',
+      url: `${site}/`,
+      telephone: '+491627519335',
+      email: contact.email,
+      address: { '@type': 'PostalAddress', streetAddress: 'Goerdelerstr. 33', postalCode: '63071', addressLocality: 'Offenbach am Main', addressCountry: 'DE' },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: wdFaq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Webdesign Offenbach', item: url },
+    ],
+  },
+];
+---
+<Base title={wdMeta.title} description={wdMeta.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <Kopf />
+  <main>
+    <section class="hero hero--einfach">
+      <div class="seite hero__raster">
+        <div>
+          <h1 class="hero__titel">
+            {wdHero.before} <span class="hero__marker">{wdHero.marked}</span> <span class="hero__akzent">{wdHero.after}</span>
+          </h1>
+          <div class="hero__text">{wdHero.paragraphs.map((p) => <p>{p}</p>)}</div>
+          <div class="hero__aktion"><a class="knopf" href="#kontakt">{wdHero.cta}</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="warum abschnitt">
+      <div class="seite warum__raster">
+        <h2>{wdIntro.title}</h2>
+        <div class="warum__text">{wdIntro.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+
+    <section class="leistungen abschnitt" id="leistungen">
+      <div class="seite">
+        <h2 class="leistungen__titel">{wdServices.title}</h2>
+        <ul class="kasten">
+          {wdServices.items.map((item) => (
+            <li class="fach">
+              <h3 class="fach__titel">{item.title}</h3>
+              <div>
+                {item.paragraphs.map((p) => <p class="fach__text">{p}</p>)}
+                {item.link && <p class="fach__text">{item.link.before}<a href={item.link.href}><strong>{item.link.text}</strong></a>{item.link.after}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="recht abschnitt">
+      <div class="seite">
+        <div class="recht__raster">
+          <h2>{wdQualities.title}</h2>
+          <p class="recht__text">{wdQualities.text}</p>
+        </div>
+        <dl class="merkmale">
+          {wdQualities.items.map((i) => <div><dt>{i.term}</dt><dd>{i.text}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="ort abschnitt">
+      <div class="seite">
+        <h2>{wdLocal.title}</h2>
+        <div class="ort__absaetze">{wdLocal.paragraphs.map((p) => <p class="ort__absatz">{p}</p>)}</div>
+        <p class="ort__text">
+          {wdLocal.lead}{' '}
+          {wdLocal.districts.map((name, i) => (
+            <><span class="ort__name">{name}</span>{i < last - 1 ? ', ' : i === last - 1 ? ' und ' : '.'}</>
+          ))}
+        </p>
+        <p class="ort__auch">{wdLocal.also}</p>
+      </div>
+    </section>
+
+    <section class="ablauf abschnitt" id="ablauf">
+      <div class="seite">
+        <h2>{wdProcess.title}</h2>
+        <ol class="ablauf__liste">
+          {wdProcess.steps.map((s) => (
+            <li class="schritt"><h3 class="schritt__titel">{s.title}</h3><p class="schritt__text">{s.text}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="fragen abschnitt" id="fragen">
+      <div class="seite fragen__raster">
+        <h2 class="fragen__titel">{wdFaq.title}</h2>
+        <div>
+          {wdFaq.items.map((i) => (
+            <details class="frage"><summary>{i.q}</summary><p>{i.a}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Kontakt title={wdContact.title} text={wdContact.text} cta={wdContact.cta} />
+  </main>
+  <Fuss />
+</Base>

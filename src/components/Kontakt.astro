@@ -1,11 +1,14 @@
 ---
 import { contact } from '../data/content';
+
+interface Props { title?: string; text?: string; cta?: string }
+const { title = contact.title, text = contact.text, cta = contact.cta } = Astro.props;
 ---
 <section class="kontakt abschnitt" id="kontakt">
   <div class="seite">
-    <h2 class="kontakt__titel">{contact.title}</h2>
-    <p class="kontakt__text">{contact.text}</p>
-    <a class="knopf knopf--marker" href="#kontakt">{contact.cta}</a>
+    <h2 class="kontakt__titel">{title}</h2>
+    <p class="kontakt__text">{text}</p>
+    <a class="knopf knopf--marker" href="#kontakt">{cta}</a>
     <form class="kontakt__formular" name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-feld">
       <input type="hidden" name="form-name" value="kontakt" />
       <p class="kontakt__falle" hidden><label>Nicht ausfüllen: <input name="bot-feld" /></label></p>
