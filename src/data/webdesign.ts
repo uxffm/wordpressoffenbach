@@ -44,7 +44,7 @@ export const wdServices = {
       ],
     },
     {
-      title: 'Suchmaschinenoptimierung und SEO',
+      title: 'Suchmaschinen\u00ADoptimierung und SEO',
       paragraphs: [
         'Saubere URLs, aussagekräftige Seitentitel und Meta-Beschreibungen, schnelle Ladezeiten und lokale SEO-Faktoren für Offenbach berücksichtigen wir schon bei der Website-Erstellung.',
       ],
@@ -72,14 +72,14 @@ export const wdServices = {
 };
 
 export const wdQualities = {
-  title: 'Was eine gute Unternehmenswebsite auszeichnet',
+  title: 'Was eine gute Unternehmens\u00ADwebsite auszeichnet',
   text: 'Eine erfolgreiche Website besteht aus mehr als einem schönen Design. Entscheidend ist das Zusammenspiel verschiedener Faktoren.',
   items: [
     { term: 'Individuelles Design', text: 'Ihre Website sollte Ihre Marke, Ihre Leistungen und Ihre Unternehmensidentität widerspiegeln.' },
     { term: 'Klare Seitenstruktur', text: 'Eine logische Navigation und verständliche Inhalte helfen Besuchern, sich schnell zurechtzufinden.' },
     { term: 'Mobile Optimierung', text: 'Responsive Webdesign sorgt für eine gute Darstellung auf Smartphones, Tablets und Desktop-Geräten.' },
     { term: 'Schnelle Ladezeiten', text: 'Optimierte Bilder, schlanker Code und eine saubere technische Umsetzung verbessern die Performance Ihrer Website.' },
-    { term: 'Suchmaschinenfreundliche Struktur', text: 'Technisches SEO, relevante Inhalte und eine sinnvolle interne Verlinkung schaffen gute Voraussetzungen für organische Sichtbarkeit.' },
+    { term: 'Suchmaschinen\u00ADfreundliche Struktur', text: 'Technisches SEO, relevante Inhalte und eine sinnvolle interne Verlinkung schaffen gute Voraussetzungen für organische Sichtbarkeit.' },
     { term: 'Sicherheit und Datenschutz', text: 'SSL-Verschlüsselung, regelmäßige Updates und eine datenschutzgerechte Einbindung von Diensten gehören zu einer professionellen Website.' },
   ],
 };
@@ -101,9 +101,9 @@ export const wdProcess = {
   steps: [
     { title: 'Persönliches Erstgespräch', text: 'Zunächst sprechen wir über Ihr Unternehmen, Ihre Zielgruppe und Ihre Vorstellungen. Wir klären, welche Funktionen benötigt werden und welche Ziele Ihre neue Website erfüllen soll.' },
     { title: 'Konzeption und Webdesign', text: 'Auf Grundlage des Gesprächs entwickeln wir eine passende Seitenstruktur und ein individuelles Gestaltungskonzept. Sie erhalten ein transparentes Angebot mit den vereinbarten Leistungen.' },
-    { title: 'Technische Umsetzung', text: 'Nach der Freigabe setzen wir das Design technisch um. Wir erstellen die benötigten Unterseiten, integrieren Texte und Bilder und kümmern uns um die responsive Darstellung sowie die grundlegende Suchmaschinenoptimierung.' },
-    { title: 'Test und Veröffentlichung', text: 'Vor dem Launch prüfen wir die Website auf unterschiedlichen Geräten und Bildschirmgrößen. Wir kontrollieren wichtige Funktionen, Formulare, Navigation und Ladezeiten. Anschließend geht Ihre neue Website online.' },
-    { title: 'Betreuung und Weiterentwicklung', text: 'Auch nach der Veröffentlichung können Sie auf unsere Unterstützung zählen. Auf Wunsch übernehmen wir technische Wartung, Updates, Sicherheitsmaßnahmen und die kontinuierliche Suchmaschinenoptimierung.' },
+    { title: 'Technische Umsetzung', text: 'Nach der Freigabe setzen wir das Design technisch um. Wir erstellen die benötigten Unterseiten, integrieren Texte und Bilder und kümmern uns um die responsive Darstellung sowie die grundlegende Suchmaschinen\u00ADoptimierung.' },
+    { title: 'Test und Veröffent\u00ADlichung', text: 'Vor dem Launch prüfen wir die Website auf unterschiedlichen Geräten und Bildschirmgrößen. Wir kontrollieren wichtige Funktionen, Formulare, Navigation und Ladezeiten. Anschließend geht Ihre neue Website online.' },
+    { title: 'Betreuung und Weiter\u00ADentwicklung', text: 'Auch nach der Veröffentlichung können Sie auf unsere Unterstützung zählen. Auf Wunsch übernehmen wir technische Wartung, Updates, Sicherheits\u00ADmaßnahmen und die kontinuierliche Suchmaschinen\u00ADoptimierung.' },
   ],
 };
 

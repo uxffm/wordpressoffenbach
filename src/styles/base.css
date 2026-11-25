@@ -68,3 +68,9 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Lange deutsche Wörter dürfen nie aus ihrem Kasten laufen */
+h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  h1, h2, h3, h4 { hyphens: auto; }
+}

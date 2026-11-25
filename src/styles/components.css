@@ -34,7 +34,7 @@
 }
 
 .hero__titel {
-  font-size: clamp(2.3rem, 5.2vw, 4.9rem);
+  font-size: clamp(2.15rem, 5.2vw, 4.9rem);
   line-height: 1.1;
   font-stretch: 100%;
   margin-bottom: 2.25rem;
@@ -122,10 +122,10 @@
 }
 
 .fach__text { color: var(--tinte-weich); }
+.fach__titel { hyphens: manual; overflow-wrap: break-word; }
 
 @media (hover: hover) {
   .fach:hover { background: var(--marker); }
-  .fach:hover .fach__titel { font-stretch: 130%; }
   .fach:hover .fach__text { color: var(--tinte); }
 }
 
@@ -138,6 +138,7 @@
   align-items: start;
 }
 
+.recht__raster h2 { hyphens: manual; overflow-wrap: break-word; }
 .recht__text { font-size: 1.1rem; color: #cfd5e0; }
 
 .kuerzel {
@@ -191,8 +192,8 @@
   margin-bottom: 1rem;
 }
 
-.schritt__titel { font-size: 1.15rem; font-stretch: 105%; margin-bottom: 0.5rem; }
-.schritt__text { color: var(--tinte-weich); font-size: 0.975rem; }
+.schritt__titel { font-size: 1.15rem; font-stretch: 105%; margin-bottom: 0.5rem; overflow-wrap: break-word; }
+.schritt__text { color: var(--tinte-weich); font-size: 0.975rem; overflow-wrap: break-word; }
 
 .fragen__raster {
   display: grid;
@@ -299,7 +300,7 @@
 .fuss a:hover { text-decoration: underline; }
 .rechtstext { padding-block: calc(var(--abstand) * 0.6) var(--abstand); }
 .rechtstext__inhalt { max-width: 48rem; }
-.rechtstext h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 2rem; }
+.rechtstext h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 2rem; hyphens: auto; overflow-wrap: break-word; }
 .rechtstext h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
 .rechtstext p { margin-bottom: 1rem; line-height: 1.65; }
 .rechtstext a { text-decoration: underline; text-underline-offset: 3px; }
@@ -376,3 +377,16 @@
 .merkmale dt { font-family: var(--font-display); font-weight: 800; font-stretch: 104%; font-size: 1.2rem; line-height: 1.15; color: var(--marker); margin-bottom: 0.5rem; }
 .merkmale dd { font-size: 0.975rem; color: #cfd5e0; }
 @media (max-width: 960px) { .merkmale { grid-template-columns: minmax(0, 1fr); } }
+
+/* Autorenbox unter Blogartikeln */
+.autor { display: flex; align-items: flex-start; gap: 1.1rem; margin-top: 3rem; padding: 1.4rem 1.5rem; background: var(--weiss); border: var(--linie); }
+.autor__bild { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--marker); color: var(--tinte); font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
+.autor__name { font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+.autor__rolle { color: var(--druckblau); font-weight: 600; margin-bottom: 0.6rem; }
+.autor__text { color: var(--tinte-weich); line-height: 1.6; }
+.autor + .blog__cta { margin-top: 1.5rem; }
+
+/* Checklisten in Artikeln (Markdown "- [ ]") */
+.blog__inhalt .contains-task-list { list-style: none; padding-left: 0; }
+.blog__inhalt .task-list-item { position: relative; padding-left: 1.9rem; }
+.blog__inhalt .task-list-item input { position: absolute; left: 0; top: 0.35em; margin: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--druckblau); }
