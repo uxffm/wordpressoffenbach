@@ -401,3 +401,10 @@ img.autor__bild { width: 4.5rem; height: 4.5rem; object-fit: cover; padding: 0; 
 a.autor { color: inherit; text-decoration: none; transition: background 0.15s; }
 a.autor:hover { background: var(--papier); }
 a.autor:hover .autor__name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Grafik im Blogartikel */
+.ablaufgrafik { margin: 2rem 0; padding: 1.25rem; background: var(--weiss); border: var(--linie); }
+.ablaufgrafik__titel { font-weight: 700; margin-bottom: 0.75rem !important; }
+.ablaufgrafik svg { display: block; width: 100%; height: auto; }
+.ablaufgrafik figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--tinte-weich); }
+@media (max-width: 40rem) { .ablaufgrafik { overflow-x: auto; } .ablaufgrafik svg { min-width: 560px; } }
