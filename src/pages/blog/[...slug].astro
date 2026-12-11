@@ -21,14 +21,14 @@ const fmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', ye
       <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
       <h1 class="blog__titel">{post.data.title}</h1>
       <div class="blog__inhalt"><Content /></div>
-      <aside class="autor" aria-label="Über den Autor">
-        <span class="autor__bild" aria-hidden="true">L</span>
+      <a class="autor" href="/ueber-uns/" aria-label="Über den Autor: mehr über Lukasz">
+        <img class="autor__bild" src="/img/lukasz.webp" alt="Lukasz, WordPress-Entwickler" width="120" height="120" loading="lazy" decoding="async" />
         <div>
-          <p class="autor__name">Lukasz</p>
-          <p class="autor__rolle">WordPress-Entwickler und -Experte seit 2017</p>
+          <p class="autor__name">WordPress-Entwickler Lukasz</p>
+          <p class="autor__rolle">WordPress-Experte seit 2017</p>
           <p class="autor__text">Lukasz programmiert seit 2017 WordPress-Websites: individuelle Themes, eigene Plugins und Anpassungen, Performance-Optimierung, Sicherheit und Migrationen. Er betreut Unternehmen, Selbstständige und Vereine in Offenbach und im Rhein-Main-Gebiet und kennt aus der Praxis die typischen Probleme, über die er hier schreibt.</p>
         </div>
-      </aside>
+      </a>
       <div class="blog__cta">
         <p>Fragen zu Ihrer Website? Wir beraten Sie kostenlos und unverbindlich.</p>
         <a class="knopf knopf--marker" href="/#kontakt">Kontakt aufnehmen</a>

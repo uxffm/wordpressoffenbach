@@ -381,6 +381,7 @@
 /* Autorenbox unter Blogartikeln */
 .autor { display: flex; align-items: flex-start; gap: 1.1rem; margin-top: 3rem; padding: 1.4rem 1.5rem; background: var(--weiss); border: var(--linie); }
 .autor__bild { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--marker); color: var(--tinte); font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
+img.autor__bild { width: 4.5rem; height: 4.5rem; object-fit: cover; padding: 0; background: none; }
 .autor__name { font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
 .autor__rolle { color: var(--druckblau); font-weight: 600; margin-bottom: 0.6rem; }
 .autor__text { color: var(--tinte-weich); line-height: 1.6; }
@@ -390,3 +391,13 @@
 .blog__inhalt .contains-task-list { list-style: none; padding-left: 0; }
 .blog__inhalt .task-list-item { position: relative; padding-left: 1.9rem; }
 .blog__inhalt .task-list-item input { position: absolute; left: 0; top: 0.35em; margin: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--druckblau); }
+
+/* Über uns */
+.hero--ueber .hero__raster { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+.hero--ueber .hero__text { max-width: 44rem; }
+.ueber__lead { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.25; margin-bottom: 1.25rem; color: var(--druckblau); }
+.ueber__foto { width: 100%; max-width: 26rem; height: auto; aspect-ratio: 1; object-fit: cover; border: var(--linie); box-shadow: 0.6rem 0.6rem 0 var(--marker); justify-self: end; margin-top: 0.5rem; }
+@media (max-width: 960px) { .hero--ueber .hero__raster { grid-template-columns: minmax(0, 1fr); } .ueber__foto { justify-self: start; max-width: 16rem; order: -1; } }
+a.autor { color: inherit; text-decoration: none; transition: background 0.15s; }
+a.autor:hover { background: var(--papier); }
+a.autor:hover .autor__name { text-decoration: underline; text-underline-offset: 3px; }

@@ -9,6 +9,7 @@ const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length
     <span>© {new Date().getFullYear()} {brand}</span>
     <nav aria-label="Rechtliches">
       {hasPosts && <a href="/blog/">Blog</a>}
+      <a href="/ueber-uns/">Über uns</a>
       <a href="/impressum/">Impressum</a>
       <a href="/datenschutz/">Datenschutz</a>
     </nav>

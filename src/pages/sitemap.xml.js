@@ -7,6 +7,7 @@ export async function GET() {
   const urls = [
     { loc: '/', lastmod: new Date() },
     { loc: '/webdesign-offenbach/', lastmod: new Date() },
+    { loc: '/ueber-uns/', lastmod: new Date() },
     ...(posts.length ? [{ loc: '/blog/', lastmod: new Date(Math.max(...posts.map((p) => p.data.date.valueOf()))) }] : []),
     ...posts.map((p) => ({ loc: `/blog/${p.id}/`, lastmod: p.data.date })),
   ];

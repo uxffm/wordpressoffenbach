@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Kopf from '../components/Kopf.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Fuss from '../components/Fuss.astro';
+import { contact } from '../data/content';
+import { ueMeta, ueHero, ueMehr, ueWordpress, ueOrt, ueKontakt } from '../data/ueber';
+
+const site = 'https://wordpress-offenbach.de';
+const url = `${site}/ueber-uns/`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Über uns',
+    url,
+    description: ueMeta.description,
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Lukasz',
+      jobTitle: 'WordPress-Entwickler und Webdesigner',
+      image: `${site}/img/lukasz-gross.webp`,
+      worksFor: {
+        '@type': 'LocalBusiness',
+        name: 'WordPress Offenbach',
+        url: `${site}/`,
+        telephone: '+491627519335',
+        email: contact.email,
+        address: { '@type': 'PostalAddress', streetAddress: 'Goerdelerstr. 33', postalCode: '63071', addressLocality: 'Offenbach am Main', addressCountry: 'DE' },
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Über uns', item: url },
+    ],
+  },
+];
+---
+<Base title={ueMeta.title} description={ueMeta.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <Kopf />
+  <main>
+    <section class="hero hero--ueber">
+      <div class="seite hero__raster">
+        <div>
+          <h1 class="hero__titel">
+            {ueHero.before} <span class="hero__marker">{ueHero.marked}</span> <span class="hero__akzent">{ueHero.after}</span>
+          </h1>
+          <h2 class="ueber__lead">{ueHero.lead}</h2>
+          <div class="hero__text">{ueHero.paragraphs.map((p) => <p>{p}</p>)}</div>
+          <div class="hero__aktion"><a class="knopf" href="#kontakt">{ueHero.cta}</a></div>
+        </div>
+        <img class="ueber__foto" src="/img/lukasz-gross.webp" alt="Lukasz, WordPress-Webdesigner aus Offenbach" width="600" height="600" decoding="async" />
+      </div>
+    </section>
+
+    <section class="warum abschnitt">
+      <div class="seite warum__raster">
+        <h2>{ueMehr.title}</h2>
+        <div class="warum__text">{ueMehr.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+
+    <section class="recht abschnitt">
+      <div class="seite">
+        <div class="recht__raster">
+          <h2>{ueWordpress.title}</h2>
+        </div>
+        <dl class="merkmale">
+          {ueWordpress.items.map((i) => <div><dt>{i.term}</dt><dd>{i.text}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="ort abschnitt">
+      <div class="seite">
+        <h2>{ueOrt.title}</h2>
+        <div class="ort__absaetze"><p class="ort__absatz">{ueOrt.text}</p></div>
+      </div>
+    </section>
+
+    <Kontakt title={ueKontakt.title} text={ueKontakt.text} cta={ueKontakt.cta} />
+  </main>
+  <Fuss />
+</Base>
